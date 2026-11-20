@@ -1,10 +1,12 @@
 import Card from './Card';
+import { useState } from 'react';
 
 export default function Grid({ cards }) {
-  const openedItems = ['3'];
+  const [openedItems, setOpenedItems] = useState([]);
   const finishedItems = ['5'];
   const handleCardClick = (id) => {
-    console.log("Кликнули на:", id);
+    setOpenedItems((items) => [...items, id]);
+    console.log("Відкриті картки:", openedItems);
   }
   const items = cards.map((item) => (
     <Card 
