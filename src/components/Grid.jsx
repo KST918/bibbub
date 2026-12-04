@@ -5,8 +5,11 @@ export default function Grid({ cards }) {
   const [openedItems, setOpenedItems] = useState([]);
   const finishedItems = ["5"];
   const handleCardClick = (id) => {
-    setOpenedItems((items) => [...items, id]);
+    if (openedItems.includes(id)) {
+      return;
   };
+  setOpenedItems((items) => [...items, id]);
+};
   const items = cards.map((item) => (
     <Card
       key={item.id}
