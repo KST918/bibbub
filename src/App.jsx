@@ -12,7 +12,7 @@ export default function App() {
     <section className="game">
       <h1 className="game-title">Ви під кібератакою</h1>
       <p className="stats">
-        Відкрито карток: <br>{flipsCount}</br>
+        Відкрито карток: <b>{flipsCount}</b>
       </p>
       <Grid cards={cards} onCardOpen={handleCardOpen} />
     </section>
