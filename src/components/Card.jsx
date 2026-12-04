@@ -4,6 +4,9 @@ export default function Card({ item, isOpened, isFinished, onCardClick }) {
   const className = `card ${isOpened ? 'opened' : ''} ${isFinished ? 'finished' : ''}`;
 
   const handleClick = () => {
+    if (isFinished) {
+      return;
+    }
     onCardClick(id);
   };
 
