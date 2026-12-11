@@ -126,3 +126,12 @@ body {
         text-align: center;
     }
 }
+@media (prefers-reduced-motion: reduce){
+    .card-shield .card-face .card::before .card{
+        transition: none;
+    }
+    .card:hover{
+        transform: none
+    }
+
+}
