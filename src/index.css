@@ -7,31 +7,31 @@
 
 /* 1. ЗМІННІ. У кроці «Оформлення» замініть значення кольорами своєї палітри.
       В інших місцях файла кольори беріть ЛИШЕ через var(--…). */
-@import url('https://fonts.googleapis.com/css2?family=Tiny5+Duo:ital,wght@0,100..900;1,100..900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Tiny5+Duo:ital,wght@0,100..900;1,100..900&display=swap");
 :root {
-  --bg: #ffe1a8;
-  --surface: #c9cba3;
-  --text: #472d30;
-  --accent: #e26d5c;
-  --accent2: #723d46;
-  --muted: color-mix(in srgb, var(--text) 60%, var(--bg));
-  --line: color-mix(in srgb, var(--text) 25%, var(--bg));
-  --radius: 10px;
-  --font: 'Tiny5 Duo', system-ui, sans-serif;
+    --bg: #ffe1a8;
+    --surface: #c9cba3;
+    --text: #472d30;
+    --accent: #e26d5c;
+    --accent2: #723d46;
+    --muted: color-mix(in srgb, var(--text) 60%, var(--bg));
+    --line: color-mix(in srgb, var(--text) 25%, var(--bg));
+    --radius: 10px;
+    --font: "Tiny5 Duo", system-ui, sans-serif;
 }
 
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font);
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
 }
 
 .game-wrapper {
@@ -43,44 +43,42 @@ body {
 }
 
 .game {
-  width: min(92vw, 520px);
-  padding: 28px 0 40px;
+    width: min(92vw, 520px);
+    padding: 28px 0 40px;
 }
 
 .game-title {
-  margin: 0 0 16px;
-  font-size: 28px;
+    margin: 0 0 16px;
+    font-size: 28px;
 }
 
 .cards {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
 }
 
 /* 3. КАРТКА: закрита (сорочка) */
 .card {
-  position: relative;
-  aspect-ratio: 1;
-  cursor: pointer;
-  background: var(--surface);
-  border: 2px solid var(--line);
-  border-radius: var(--radius);
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    position: relative;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--surface);
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
 }
 
 .card::before {
-  content: '💀';
-  font-size: 30px;
-  font-weight: 700;
-  color: var(--muted);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+    content: "💀";
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--muted);
 }
 
 .card:hover {
@@ -91,41 +89,31 @@ body {
 
 /* 4. ФУНКЦІОНАЛЬНА ЧАСТИНА — плавна поява картинки */
 .card-face {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  padding: 12px;
-  object-fit: contain;
-  background: var(--bg);
-  opacity: 0;
-  transform: scale(0.8);
-  pointer-events: none;
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-.card.opened::before,
-.card.finished::before {
-  opacity: 0;
-  transform: scale(0.8);
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 12px;
+    object-fit: contain;
+    background: var(--bg);
+    opacity: 0;
+    pointer-events: none;
 }
 
 .card.opened .card-face,
 .card.finished .card-face {
-  opacity: 1;
-  transform: scale(1);
+    opacity: 1;
 }
 
 /* 5. КАРТКА: відкрита і відгадана */
 .card.opened {
-  border-color: var(--text);
-  background: #fff;
+    border-color: var(--text);
 }
 
 .card.finished {
-  border-style: dashed;
-  opacity: 0.45;
-  cursor: default;
+    border-style: dashed;
+    opacity: 0.45;
+    cursor: default;
 }
 .card-shield {
   position: absolute;
@@ -142,14 +130,33 @@ body {
 }
 
 .stats {
-  margin: 0 0 16px;
-  padding: 10px 14px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  color: var(--muted);
+    margin: 0 0 16px;
+    padding: 10px 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--muted);
 }
 
 .stats b {
-  color: var(--text);
+    color: var(--text);
+}
+@media (max-width: 360px) {
+    .game {
+        padding: 14px 0 40px;
+    }
+    .game-title {
+        margin: 0 0 8px;
+        font-size: 26px;
+        text-align: center;
+    }
+}
+@media (prefers-reduced-motion: reduce){
+    .card-shield .card-face .card::before .card{
+        transition: none;
+    }
+    .card:hover{
+        transform: none
+    }
+
 }
