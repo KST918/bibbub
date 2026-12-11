@@ -24,7 +24,6 @@
     box-sizing: border-box;
 }
 
-/* 2. СТОРІНКА І ПОЛЕ */
 body {
     margin: 0;
     min-height: 100vh;
@@ -33,6 +32,14 @@ body {
     background: var(--bg);
     color: var(--text);
     font-family: var(--font);
+}
+
+.game-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .game {
@@ -74,9 +81,13 @@ body {
     color: var(--muted);
 }
 
-/* 4. ФУНКЦІОНАЛЬНА ЧАСТИНА — не видаляйте.
-      Картинка схована, поки картка закрита, і показується,
-      коли картка відкрита (opened) або відгадана (finished). */
+.card:hover {
+  transform: translateY(-4px) scale(1.03); 
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.15);
+  border-color: var(--text);
+}
+
+/* 4. ФУНКЦІОНАЛЬНА ЧАСТИНА — плавна поява картинки */
 .card-face {
     position: absolute;
     inset: 0;
@@ -94,7 +105,7 @@ body {
     opacity: 1;
 }
 
-/* 5. КАРТКА: відкрита і відгадана (мінімальна різниця — зробіть свою) */
+/* 5. КАРТКА: відкрита і відгадана */
 .card.opened {
     border-color: var(--text);
 }
@@ -104,6 +115,20 @@ body {
     opacity: 0.45;
     cursor: default;
 }
+.card-shield {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  content: '🛡️';
+  font-size: 32px;
+  background: var(--bg);
+  transform: scale(0.8);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
 .stats {
     margin: 0 0 16px;
     padding: 10px 14px;

@@ -12,7 +12,11 @@ export default function Card({ item, isOpened, isFinished, onCardClick }) {
 
   return (
     <li className={className} onClick={handleClick}>
-      <img className="card-face" src={url} alt="" />
+      {isFinished ? (
+        <span className="card-shield">🛡️</span>
+      ) : (
+        <img className="card-face" src={url} alt="" />
+      )}
     </li>
   );
 }
