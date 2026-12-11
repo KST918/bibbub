@@ -11,7 +11,7 @@
 | mydoom.png    | Mydoom       | https://en.wikipedia.org/wiki/File:Mydoom_text_file.png                                                 | Wikimedia Commons        |
 | codered.png   | Code Red     | https://upload.wikimedia.org/wikipedia/commons/6/6e/Website_defaced_by_Code_Red_worm.png                | Wikimedia Commons        |
 | iloveyou.png  | ILOVEYOU     | https://media.kasperskycontenthub.com/wp-content/uploads/sites/20/2020/05/05101959/ily1.jpg             |                          |
-| mrsmajor3.png | Mrs. Major 3 | https://lenium.ru/wp-content/uploads/2020/03/MrsMajor3.0-screen-logo.jpg                                |                          |
+| mrsmajor3.png | Mrs. Major 3 | https://i.ytimg.com/vi/ClWNAHfkCbU/maxresdefault.jpg                                                    |                          |
 
 ## Що писати в останньому стовпчику
 
