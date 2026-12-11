@@ -1,24 +1,8 @@
-import { useState } from "react";
-import Card from "./Card";
+import Card from './Card';
 
-export default function Grid({ cards, onCardOpen }) {
-  const [openedItems, setOpenedItems] = useState([]);
-  const finishedItems = ["5"];
-  const handleCardClick = (id) => {
-    if (openedItems.includes(id)) {
-      return;
-    }
-    onCardOpen();
-    setOpenedItems((items) => [...items, id]);
-  };
+export default function Grid({ cards }) {
   const items = cards.map((item) => (
-    <Card
-      key={item.id}
-      item={item}
-      isOpened={openedItems.includes(item.id)}
-      isFinished={finishedItems.includes(item.id)}
-      onCardClick={handleCardClick}
-    />
+    <Card key={item.id} item={item} isOpened={false} isFinished={false} />
   ));
 
   return <ul className="cards">{items}</ul>;
