@@ -141,6 +141,39 @@ body {
 .stats b {
     color: var(--text);
 }
+
+.reset-button {
+    width: 100%;
+    margin: 0 0 12px;
+    padding: 10px 14px;
+    border: 2px solid var(--accent2);
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.reset-button:hover {
+    background: var(--accent2);
+    color: var(--bg);
+    box-shadow: 0 6px 12px rgba(71, 45, 48, 0.2);
+    transform: translateY(-2px);
+}
+
+.reset-button:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.reset-button:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 3px;
+}
+
 @media (max-width: 360px) {
     .game {
         padding: 14px 0 40px;
@@ -152,7 +185,10 @@ body {
     }
 }
 @media (prefers-reduced-motion: reduce){
-    .card-shield .card-face .card::before .card{
+    .card-shield,
+    .card-face,
+    .card,
+    .card::before {
         transition: none;
     }
     .card:hover{
