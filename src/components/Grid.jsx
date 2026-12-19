@@ -2,16 +2,6 @@ import { useState } from "react";
 import Card from "./Card";
 
 export default function Grid({ cards, onCardOpen, finishedItems, onCardClick }) {
-  const [openedItems, setOpenedItems] = useState([]);
-  const finishedItems = ["5"];
-  const handleCardClick = (id) => {
-    if (openedItems.includes(id)) {
-      return;
-    }
-    onCardOpen();
-    setOpenedItems((items) => [...items, id]);
-  };
-
   const handleReset = () => {
     setOpenedItems([]);
   };
