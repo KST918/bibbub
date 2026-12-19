@@ -3,10 +3,17 @@ import Grid from './components/Grid';
 import { cards } from './data/data';
 
 export default function App() {
+  const [openedItems, setOpenedItems] = useState([]);
   const [flipsCount, setFlipsCount] = useState(0);
+  const finishedItems = ['5'];
 
-  const handleCardOpen = () => {
+  // Якщо натиснути на картку її id буде додано до масиву и лічільник збільшиться на 1
+  const handleCardClick = (id) => {
+    if (openedItems.includes(id)) {
+      return;
+    }
     setFlipsCount((count) => count + 1);
+    setOpenedItems((items) => [...items, id]);
   };
 
   return (
@@ -15,7 +22,12 @@ export default function App() {
       <p className="stats">
         Відкрито карток: <b>{flipsCount}</b>
       </p>
-      <Grid cards={cards} onCardOpen={handleCardOpen} />
+      <Grid
+        cards={cards} 
+        onCardOpen={handleCardOpen}
+        finishedItems={finishedItems}
+        onCardClick={handleCardClick}
+      />
     </section>
   );
 }
