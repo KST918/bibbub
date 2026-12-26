@@ -7,6 +7,12 @@ export default function App() {
   const [flipsCount, setFlipsCount] = useState(0);
   const finishedItems = ['5'];
 
+  //кнопка для закриття всіх карток
+  const handleReset = () => {
+    setOpenedItems([]);
+  };
+
+
   // Якщо натиснути на картку її id буде додано до масиву и лічільник збільшиться на 1
   const handleCardClick = (id) => {
     if (openedItems.includes(id)) {
@@ -22,9 +28,12 @@ export default function App() {
       <p className="stats">
         Відкрито карток: <b>{flipsCount}</b>
       </p>
+      <button className="reset-button" type="button" onClick={handleReset}>
+        Закрити всі картки
+      </button>
       <Grid
         cards={cards} 
-        onCardOpen={handleCardOpen}
+        openedItems={openedItems}
         finishedItems={finishedItems}
         onCardClick={handleCardClick}
       />

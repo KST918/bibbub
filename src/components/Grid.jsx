@@ -1,10 +1,7 @@
 import { useState } from "react";
 import Card from "./Card";
 
-export default function Grid({ cards, onCardOpen, finishedItems, onCardClick }) {
-  const handleReset = () => {
-    setOpenedItems([]);
-  };
+export default function Grid({ cards, openedItems, finishedItems, onCardClick }) {
 
   const items = cards.map((item) => (
     <Card
@@ -18,9 +15,6 @@ export default function Grid({ cards, onCardOpen, finishedItems, onCardClick }) 
 
   return (
     <>
-      <button className="reset-button" type="button" onClick={handleReset}>
-        Закрити всі картки
-      </button>
       <ul className="cards">{items}</ul>
     </>
   );
